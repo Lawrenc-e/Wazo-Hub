@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wazo Hub | Mentor Dashboard</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: #0b1628;
+        color: #fff;
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 250px;
+        background: #102544;
+        display: flex;
+        flex-direction: column;
+        padding: 1.5rem;
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        box-shadow: 3px 0 10px rgba(0, 0, 0, 0.4);
+      }
+
+      .sidebar h2 {
+        text-align: center;
+        color: #00bfff;
+        margin-bottom: 2rem;
+      }
+
+      .sidebar a {
+        text-decoration: none;
+        color: #dcdcdc;
+        padding: 12px 15px;
+        margin: 5px 0;
+        border-radius: 8px;
+        transition: 0.3s;
+        display: block;
+      }
+
+      .sidebar a:hover,
+      .sidebar a.active {
+        background: #00bfff;
+        color: #fff;
+      }
+
+      /* Main Content */
+      .main-content {
+        margin-left: 250px;
+        padding: 2rem;
+        width: calc(100% - 250px);
+        height: 100vh;
+        overflow-y: auto;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        background: #122e4e;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 191, 255, 0.3);
+      }
+
+      header h1 {
+        color: #00bfff;
+        font-size: 1.5rem;
+      }
+
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .profile img {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        border: 2px solid #00bfff;
+      }
+
+      .card {
+        background: #102544;
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 20px rgba(0, 191, 255, 0.4);
+      }
+
+      .card h3 {
+        color: #00bfff;
+        margin-bottom: 1rem;
+      }
+
+      input,
+      textarea,
+      select,
+      button {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 8px;
+        margin-top: 8px;
+        background: #0b203a;
+        color: #fff;
+        font-size: 0.95rem;
+      }
+
+      button {
+        background: #00bfff;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #0099cc;
+      }
+
+      @media (max-width: 768px) {
+        .sidebar {
+          width: 200px;
+          padding: 1rem;
+        }
+        .main-content {
+          margin-left: 200px;
+          width: calc(100% - 200px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Wazo Hub</h2>
+      <a href="#" class="active" onclick="showSection('review')"
+        >Review Progress</a
+      >
+      <a href="#" onclick="showSection('feedback')">Provide Feedback</a>
+      <a href="#" onclick="showSection('schedule')">Mentorship Schedule</a>
+      <a href="#" onclick="showSection('assessment')">Pitch Assessment</a>
+      <a href="index.html">Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <header>
+        <h1>Mentor Dashboard</h1>
+        <div class="profile">
+          <img
+            src="https://imgs.search.brave.com/LZ0MGfJcc2Oc9dMdav2SRv-qF372xp3L5dGJ4z9RkjI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tYXJr/ZXRwbGFjZS5jYW52/YS5jb20vRUFHdkRf/cHNrOGMvMS8wLzE2/MDB3L2NhbnZhLW5h/dnktYW5kLWJsdWUt/bW9kZXJuLXByb2Zl/c3Npb25hbC1saW5r/ZWRpbi1wcm9maWxl/LXBpY3R1cmUtOE9k/YUZ2Nk81ZTAuanBn"
+            alt="Mentor Profile"
+          />
+          <span>Welcome, Mentor John</span>
+        </div>
+      </header>
+
+      <!-- Review Progress -->
+      <div id="review" class="card section">
+        <h3>Review Student Progress</h3>
+        <select>
+          <option>Select Student</option>
+          <option>Student A</option>
+          <option>Student B</option>
+        </select>
+        <textarea
+          rows="5"
+          placeholder="Review student progress details..."
+        ></textarea>
+        <button>Submit Review</button>
+      </div>
+
+      <!-- Provide Feedback -->
+      <div id="feedback" class="card section" style="display: none">
+        <h3>Provide Feedback & Comments</h3>
+        <select>
+          <option>Select Student</option>
+          <option>Student A</option>
+          <option>Student B</option>
+        </select>
+        <textarea rows="4" placeholder="Write your feedback..."></textarea>
+        <button>Send Feedback</button>
+      </div>
+
+      <!-- Schedule Mentorship -->
+      <div id="schedule" class="card section" style="display: none">
+        <h3>Schedule Mentorship Session</h3>
+        <input type="text" placeholder="Session Topic" />
+        <input type="date" />
+        <input type="time" />
+        <button>Schedule Session</button>
+      </div>
+
+      <!-- Pitch Assessment -->
+      <div id="assessment" class="card section" style="display: none">
+        <h3>Pitch Assessment</h3>
+        <select>
+          <option>Select Student Pitch</option>
+          <option>Pitch A</option>
+          <option>Pitch B</option>
+        </select>
+        <textarea
+          rows="5"
+          placeholder="Assess the student's pitch..."
+        ></textarea>
+        <button>Submit Assessment</button>
+      </div>
+    </div>
+
+    <script>
+      function showSection(sectionId) {
+        const sections = document.querySelectorAll(".section");
+        sections.forEach((sec) => (sec.style.display = "none"));
+        document.getElementById(sectionId).style.display = "block";
+
+        const links = document.querySelectorAll(".sidebar a");
+        links.forEach((link) => link.classList.remove("active"));
+        event.target.classList.add("active");
+      }
+    </script>
+  </body>
+</html>
